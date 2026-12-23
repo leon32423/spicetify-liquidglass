@@ -1,0 +1,110 @@
+/* LiquidGlass: Blur nur auf Player und Menüs, Animationen nur mit transform/opacity */
+:root {
+  --lg-blur: 24px;
+  --lg-radius: 18px;
+  --lg-ease: cubic-bezier(.32,.72,0,1);
+  --lg-edge: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(var(--spice-rgb-text),.08);
+}
+body, button, input {
+  font-family: -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, sans-serif !important;
+}
+
+/* Farben kommen vom Cover und blenden weich über */
+@property --lg-accent { syntax: "<color>"; inherits: true; initial-value: #0a84ff; }
+@property --lg-accent2 { syntax: "<color>"; inherits: true; initial-value: #af52de; }
+:root { transition: --lg-accent .8s, --lg-accent2 .8s; }
+.Root__top-container {
+  background:
+    radial-gradient(60% 55% at 0% 100%, color-mix(in srgb, var(--lg-accent) 40%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 100% 0%, color-mix(in srgb, var(--lg-accent2) 30%, transparent), transparent 70%),
+    var(--spice-main) !important;
+}
+
+/* Große Flächen: Glas-Optik ohne teuren Blur */
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar {
+  border-radius: var(--lg-radius) !important;
+  background: rgba(var(--spice-rgb-main-elevated),.45) !important;
+  box-shadow: var(--lg-edge);
+  overflow: hidden;
+}
+.main-yourLibraryX-library, .main-yourLibraryX-libraryContainer,
+.main-nowPlayingView-section, .Root__globalNav { background: transparent !important; }
+
+/* Echtes Liquid Glass */
+.Root__now-playing-bar, .main-contextMenu-menu {
+  background: linear-gradient(160deg, rgba(255,255,255,.10), transparent 45%),
+              rgba(var(--spice-rgb-player),.55) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  box-shadow: var(--lg-edge), 0 10px 30px rgba(var(--spice-rgb-shadow),.28) !important;
+}
+.Root__now-playing-bar { border-radius: 26px !important; margin: 0 8px 8px; padding: 0 6px; }
+.main-nowPlayingBar-nowPlayingBar { border: 0 !important; background: transparent !important; }
+.main-contextMenu-menu { border-radius: 14px !important; padding: 6px !important; animation: lg-pop .22s var(--lg-ease); }
+.main-contextMenu-menuItemButton { border-radius: 9px; }
+
+/* Formen */
+.main-card-card {
+  border-radius: 16px !important;
+  transition: transform .25s var(--lg-ease), background-color .2s;
+}
+.main-card-card:hover { transform: translateY(-4px); box-shadow: var(--lg-edge); }
+.main-cardImage-imageWrapper, .main-cardImage-image,
+.main-nowPlayingWidget-coverArt .cover-art { border-radius: 12px !important; }
+.main-trackList-trackListRow { border-radius: 10px !important; transition: background-color .15s; }
+
+/* Buttons reagieren wie bei iOS */
+.main-playButton-PlayButton, .main-playPauseButton-button, .main-genericButton-button {
+  transition: transform .2s var(--lg-ease) !important;
+}
+.main-playButton-PlayButton:hover, .main-playPauseButton-button:hover { transform: scale(1.06); }
+.main-playButton-PlayButton:active, .main-playPauseButton-button:active,
+.main-genericButton-button:active { transform: scale(.92); }
+
+.main-view-container__scroll-node-child { animation: lg-fade .3s var(--lg-ease) backwards; }
+
+@keyframes lg-pop { from { opacity: 0; transform: scale(.95); } }
+@keyframes lg-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .main-card-card, .main-contextMenu-menu, .main-view-container__scroll-node-child,
+  .main-playButton-PlayButton, .main-playPauseButton-button { animation: none !important; transition: none !important; }
+}
+
+/* Bibliothek am linken Rand öffnen. Die Klasse setzt liquidFullscreen.js. */
+.lg-autohide .Root__top-container { grid-template-columns: 0 1fr auto !important; }
+.lg-autohide .Root__nav-bar {
+  position: fixed !important;
+  left: 8px; top: 64px; bottom: 104px; width: min(340px, calc(100vw - 24px)) !important; z-index: 50;
+  background: rgba(var(--spice-rgb-main-elevated),.88) !important;
+  backdrop-filter: blur(var(--lg-blur));
+  box-shadow: var(--lg-edge), 0 16px 42px rgba(0,0,0,.24);
+  transform: translate3d(calc(-100% - 24px), 0, 0);
+  pointer-events: none;
+  visibility: hidden;
+  transition: none !important;
+}
+.lg-autohide.lg-lib-open .Root__nav-bar {
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  visibility: visible;
+}
+.lg-library-edge {
+  position: fixed; left: 0; top: 64px; bottom: 104px; width: 28px; z-index: 49;
+  border: 0; padding: 0; background: transparent; cursor: default;
+}
+.lg-library-edge svg {
+  position: absolute; left: 3px; top: 50%; width: 21px; height: 34px;
+  padding: 3px; box-sizing: border-box; border-radius: 8px;
+  background: rgba(var(--spice-rgb-main-elevated),.8);
+  color: var(--spice-text); opacity: .65; transform: translateY(-50%);
+}
+.lg-library-edge:hover svg, .lg-library-edge:focus-visible svg { opacity: 1; }
+.lg-library-edge:focus-visible { outline: 2px solid var(--lg-accent, #0a84ff); outline-offset: -2px; }
+.lg-lib-open .lg-library-edge { pointer-events: none; visibility: hidden; }
+/* Im Hintergrund braucht das Theme keine Glasflächen zu zeichnen. */
+.lg-suspended .Root__now-playing-bar, .lg-suspended .Root__nav-bar,
+.lg-suspended .main-contextMenu-menu {
+  backdrop-filter: none !important;
+}
+.lg-suspended #lgfs, .lg-suspended .lg-video-caption,
+.lg-suspended .lg-library-edge { display: none !important; }
