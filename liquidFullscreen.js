@@ -1,9 +1,8 @@
 (function liquidFullscreen() {
   const S = window.Spicetify;
   if (!S?.Player?.addEventListener || !S.CosmosAsync || !document.body) return setTimeout(liquidFullscreen, 300);
-
-  if (window.__liquidGlassLoaded) return;
-  window.__liquidGlassLoaded = true;
+  if (window.__liquidGlassFullscreenLoaded) return;
+  window.__liquidGlassFullscreenLoaded = true;
 
   const css = document.createElement("style");
   css.textContent = `
@@ -271,6 +270,19 @@
   }
 
   let cachedUri = "", cachedLyrics = null, lyricsGeneration = 0, lyricsAbort = null;
+  function boundedLyrics(work, signal, milliseconds) {
+    let timer, abort;
+    const limit = new Promise((_, reject) => {
+      abort = () => reject(new Error("Lyrics-Anfrage abgebrochen"));
+      if (signal.aborted) { abort(); return; }
+      signal.addEventListener("abort", abort, { once: true });
+      timer = setTimeout(() => reject(new Error("Lyrics-Zeitlimit")), milliseconds);
+    });
+    return Promise.race([work, limit]).finally(() => {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", abort);
+    });
+  }
   function releaseLyrics() {
     ++lyricsGeneration;
     lyricsAbort?.abort(); lyricsAbort = null;
@@ -286,11 +298,11 @@
     cachedUri = item.uri;
     cachedLyrics = (async () => {
       let spotify = [];
-      try { spotify = await fromSpotify(item.uri.split(":")[2]); } catch {}
+      try { spotify = await boundedLyrics(fromSpotify(item.uri.split(":")[2]), signal, 8000); } catch {}
       if (document.hidden || generation !== lyricsGeneration) return [];
       if (spotify.some((line) => Number.isFinite(line.time))) return spotify;
       try {
-        const fallback = await fromLrclib(item.metadata, signal);
+        const fallback = await boundedLyrics(fromLrclib(item.metadata, signal), signal, 8000);
         if (fallback.some((line) => Number.isFinite(line.time))) return fallback;
         return spotify.length ? spotify : fallback;
       } catch { return spotify; }

@@ -1,7 +1,7 @@
 {
   "name": "LiquidGlass",
-  "description": "A glass-inspired Spotify theme with a sliding library, fullscreen lyrics and a low-power background mode.",
-  "preview": "preview.png",
+  "description": "A glass-inspired Spotify theme with smooth fullscreen and video lyrics, a sliding library, and a multilingual music AI.",
+  "preview": "previews/preview-01.png",
   "usercss": "user.css",
   "schemes": "color.ini",
   "readme": "README.md",
@@ -9,10 +9,13 @@
     "glass",
     "lyrics",
     "fullscreen",
-    "minimal"
+    "minimal",
+    "ai",
+    "video"
   ],
   "include": [
-    "https://raw.githubusercontent.com/leon32423/spicetify-liquidglass/main/liquidFullscreen.js"
+    "https://leon32423.github.io/spicetify-liquidglass/liquidFullscreen.js",
+    "https://leon32423.github.io/spicetify-liquidglass/liquidAI.js"
   ],
   "authors": [
     {

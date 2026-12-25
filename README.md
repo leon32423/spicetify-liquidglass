@@ -1,53 +1,60 @@
 # LiquidGlass
 
-A glass-inspired theme for [Spicetify](https://spicetify.app/) with a sliding library, fullscreen playback and synchronized lyrics.
-
-![LiquidGlass library preview](preview.png)
-
-![LiquidGlass fullscreen preview](preview-fullscreen.png)
-
-By **z7leon**.
+A glass-inspired Spotify theme by **z7leon**. LiquidGlass brings a sliding library, a clean fullscreen player, smooth lyrics, and a music AI to Spicetify.
 
 ## Features
 
-- Slide the library in by hovering over the left edge, or use its edge button.
-- Open the fullscreen player with **F11**. When a supported video is fullscreen, available lyrics appear near the bottom.
-- Lyrics sweep from gray to glowing white as playback advances. Timing depends on the available lyrics.
-- When Spotify is hidden, visual effects and timers are suspended. Audio-only switching is attempted when Spotify exposes the corresponding playback signal.
+- **Glass desktop** with subtle cover-inspired colors and a sliding library at the left edge.
+- **Fullscreen player** with artwork, playback controls, and a smooth white lyric highlight.
+- **Video lyrics** displayed over supported fullscreen videos when timed lyrics are available.
+- **Music AI** for questions and Spotify song searches. The interface and Gemini replies follow the Spotify language.
+- **Background mode** reduces visual work when Spotify is hidden and attempts audio-only playback where Spotify exposes the playback control.
 
-## Install with Marketplace
+Open the AI with the ✦ button. For Gemini questions, enter your own API key in the AI settings. Song search uses Spotify's catalog and does not require a Gemini key. Lyrics availability and timing depend on the source.
 
-1. Install [Spicetify](https://spicetify.app/docs/getting-started) and [Spicetify Marketplace](https://github.com/spicetify/marketplace).
-2. Open **Marketplace → Themes**, search for **LiquidGlass**, and install it.
-3. If prompted, reload Spotify. The theme includes its companion script.
+## Preview gallery
 
-Marketplace discovers public repositories through GitHub topics. Its index may take time to refresh after publication.
+### 01 · LiquidGlass Desktop
+![LiquidGlass Desktop](previews/preview-01.png)
 
-## Manual installation
+### 02 · Now Playing
+![Now Playing](previews/preview-02.png)
 
-Copy `user.css` and `color.ini` into a `LiquidGlass` directory inside your Spicetify `Themes` directory. Copy `liquidFullscreen.js` into the Spicetify `Extensions` directory. Then run
+### 03 · Glass Playback Bar
+![Glass Playback Bar](previews/preview-03.png)
 
-```text
-spicetify config current_theme LiquidGlass color_scheme dark
-spicetify config extensions liquidFullscreen.js
-spicetify apply
-```
+### 04 · Fullscreen Clean Lyrics
+![Fullscreen Clean Lyrics](previews/preview-04.png)
 
-Avoid installing the companion script separately when using the Marketplace theme.
+### 05 · Lyric Glow
+![Lyric Glow](previews/preview-05.png)
 
-## Lyrics and connectivity
+### 06 · Fullscreen Cover View
+![Fullscreen Cover View](previews/preview-06.png)
 
-The companion requests lyrics from Spotify. If synchronized lyrics are unavailable, it may search [LRCLIB](https://lrclib.net/) using the track title and artist name. Lyrics availability and timing vary. Playback switching depends on Spotify's available controls.
+### 07 · Video Lyrics
+![Video Lyrics](previews/preview-07.png)
+
+### 08 · AI Assistant
+![AI Assistant](previews/preview-08.png)
+
+### 09 · AI Controls
+![AI Controls](previews/preview-09.png)
+
+## Verwendung
+
+Im Spicetify Marketplace unter **Themes** nach **LiquidGlass** suchen und auswählen. Die Bibliothek öffnet sich am linken Rand. Mit **F11** öffnet sich der Vollbildplayer. Über ✦ lässt sich die KI öffnen. Für Gemini-Fragen wird ein eigener API-Schlüssel benötigt. Die Spotify-Suche funktioniert ohne Gemini-Schlüssel.
+
+## Notes
+
+Lyrics are requested from Spotify and, when needed, LRCLIB. Spotify controls and available lyrics can vary with client version and track. AI questions are sent to Gemini using the key entered in the AI settings.
 
 ## Development
 
-The project has no build step. With Node.js installed, run the unit tests from the repository root
+Run the tests with Node.js.
 
 ```text
 node --test
 ```
 
-
-## Deutsch
-
-Im Spicetify Marketplace unter **Themes** nach **LiquidGlass** suchen und installieren. Die Bibliothek öffnet sich am linken Fensterrand. Mit **F11** öffnet sich der Vollbildplayer. Verfügbare Lyrics werden während der Wiedergabe weiß hervorgehoben.
+The preview images are generated from the supplied screenshots using `tools/build-previews.ps1` on Windows.
